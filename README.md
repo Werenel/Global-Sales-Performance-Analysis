@@ -1,43 +1,45 @@
-# 📊 Global Sales Performance Analysis
+# 🌍 Global Sales Performance Analysis
 
-![Python](https://img.shields.io/badge/Python-3.10+-blue.svg)
-![Pandas](https://img.shields.io/badge/Pandas-Data_Manipulation-2b5b84.svg)
-![Seaborn](https://img.shields.io/badge/Seaborn-Data_Visualization-4c72b0.svg)
-![Plotly](https://img.shields.io/badge/Plotly-Interactive_Plots-3f4f75.svg)
-![Status](https://img.shields.io/badge/Status-Completed-success.svg)
+**Which products and markets generate profit, and can the data be trusted for business decisions?**
 
-## 📌 Project Overview
-This project focuses on the Exploratory Data Analysis (EDA) of a global retail company that operates across 45 unique countries. By cleaning, merging, and analyzing a multi-table dataset, this project uncovers actionable business insights related to profitability, regional performance, logistics efficiency, and purchasing seasonality. 
+📓 **[Open the notebook](Global_Sales_Performance_Analysis.ipynb)**
 
-**Note on Data Quality:** Through the implementation of professional data imputation strategies (using median values and "Unknown" placeholders) rather than outright deleting incomplete records, this analysis successfully retained critical financial data, capturing over $100M in net profit that would have otherwise been excluded from the raw aggregation.
+🛠 **Tools:** Python (Pandas, NumPy, Matplotlib, Seaborn) · Google Colab
 
-## 🎯 Business Questions Addressed
-* **Financial Performance:** What are the global KPIs (Total Revenue, Operational Cost, Net Profit)? Which product categories drive the most profit?
-* **Sales Channels:** What is the revenue share distribution between online and offline sales?
-* **Geographical Insights:** Which countries and regions are the most profitable, and where is the company's footprint largest?
-* **Logistics Analysis:** How does shipping time vary by region and product category? Is there a correlation between shipping duration and overall profitability?
-* **Temporal Dynamics & Seasonality:** How do sales trend over time? What are the peak purchasing days?
+## 📌 Summary
 
-## 🛠️ Tech Stack & Tools
-* **Language:** Python
-* **Environment:** Google Colab / Jupyter Notebook
-* **Libraries:** 
-  * `pandas` & `numpy` (Data manipulation, merging, feature engineering)
-  * `matplotlib` & `seaborn` (Static data visualization)
-  * `plotly.express` (Interactive geographical and 3D mapping)
+| Metric | Value |
+|---|---|
+| 📦 Orders | 1,330 |
+| 📅 Period | Jan 2010 – Jul 2017 |
+| 🗺 Countries | 45 |
+| 💰 Revenue | $1.70B |
+| 📈 Profit (revenue minus unit costs) | $501.8M (29.4% margin) |
 
-## 🚀 Key Findings
-* **Massive Financial Scale:** The company generated over $1.7 Billion in Total Revenue and approximately $501 Million in Net Profit, maintaining a highly lucrative overall profit margin of ~29.4%.
-* **Perfect Omnichannel Balance:** The revenue split between Offline and Online channels is almost perfectly symmetrical, indicating that neither channel cannibalizes the other.
-* **Regional & Product Leaders:** Europe stands out as the highest-performing region. Across all geographies, high-margin items consistently dominate the profit charts, driving the bottom line far more effectively than low-margin, high-volume items.
-* **Data Integrity Anomaly (Critical Insight):** The logistics analysis revealed that average shipping times uniformly hovered around ~25 days across all categories (including perishables), with no logical drop in profit even at 50 days. This uniform mathematical distribution strongly indicates that the shipping dates in this dataset are synthetically generated artifacts rather than real-world logistical data.
-* **Temporal Stability:** Order volume is uniformly distributed across all days of the week and maintains a massive baseline volume monthly, suggesting a steady, continuous global demand rather than impulse-driven seasonal peaks.
+## 🔍 Key findings
 
-## 💼 Strategic Recommendations
-* **Profit-Driven Marketing:** Reallocate a larger portion of the marketing budget toward products that historically provide the highest net profit per unit (e.g., Cosmetics, Office Supplies) and scale back ad spend on low-margin categories.
-* **Pricing Optimization (A/B Testing):** Conduct price elasticity tests for high-volume but lower-margin items. A slight price increase could significantly boost the profit margin without negatively impacting the steady demand.
-* **Lean Inventory Management:** Given the uniform distribution of order volume throughout the week and the absence of extreme seasonal peaks, the business can safely adopt a lean inventory model to reduce warehouse storage and operational costs.
+1. 🏆 **Three categories lead on profit:** Cosmetics, Office Supplies and Household.
+2. 🌍 **Europe generates most of the profit.** Asia is the only other region in the data and is far smaller.
+3. 🛒 **Online and offline sales are almost equal:** 48.7% and 51.3% of revenue.
+4. ⚠️ **The shipping data does not look real.** Average shipping time is 21–27 days in every category, including fresh food, and profit shows no drop even at 50 days. The dates were most likely generated artificially.
 
-## 💻 How to View the Project
-1. Open the [`Global_Sales_Analysis.ipynb`](https://github.com/Werenel/Global-Sales-Performance-Analysis/blob/main/Global_Sales_Performance_Analysis.ipynb) file directly in this repository.
-2. For the best experience (especially to interact with the Plotly visualizations), open the notebook in **Google Colab** by clicking the "Open in Colab" badge or downloading the `.ipynb` file and running it locally.
+## 💡 What this means
+
+Because of finding 4, I treat this project as a demonstration of data cleaning and data quality checks. Its numbers should not be used for real logistics or inventory decisions.
+
+With real company data, my next steps would be:
+
+- check whether the profit ranking of categories holds within each country;
+- test small price changes on high-volume, low-margin products;
+- compare shipping dates with warehouse records.
+
+## 🧹 Data preparation
+
+- Joined three tables: orders, products and countries.
+- Kept the 82 orders (6.2%) without a country code and marked them as `Unknown`. They count in the totals but not in the regional charts.
+- Filled two missing `Units Sold` values with the median.
+- Standardized text in the sales channel column.
+- Checked for duplicates, negative values and shipping dates earlier than order dates. None were found.
+
+---
+👤 **Bohdan Chopovskyi** · [LinkedIn](https://www.linkedin.com/in/bohdan-chopovskyi-2b678242b) · [Tableau Public](https://public.tableau.com/app/profile/bohdan.chopovskyi/vizzes)
